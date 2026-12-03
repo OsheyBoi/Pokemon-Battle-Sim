@@ -43,7 +43,6 @@ def Typedex(movetype, Type_1, Type_2 ):
     #Strong = ["", "", "", ""]
     Effectiveness = 1
 
-
     if movetype == "Water":
         if Type_1 or Type_2 in Weakwater:
             Effectiveness *= 0.5
@@ -78,6 +77,7 @@ def Typedex(movetype, Type_1, Type_2 ):
             Effectiveness *= 0.5
         if Type_1 or Type_2 in StrongFairy:
             Effectiveness *= 2
+    print("Effictiveness of attack: " + str(effectiveness))
     return Effectiveness
 
 def PokemonSelction(Pokemon):
@@ -197,15 +197,17 @@ while running:
                     Type_1 = PokemonType(pokemon)
                     Type_2 = PokemonType2(pokemon)
                     #Auto Rival Pokemon Selector
-                    rivalnumber = random.randint(0,6)
+                    rivalnumber = 3
+                    #rivalnumber = random.randint(0,6)
                     opponentpokemon = PokemonSelction(rivalnumber)
                     rivalType_1 = PokemonType(rivalnumber)
                     rivalType_2 = PokemonType2(rivalnumber)
 
 
-                    print (yourpokemon + " : " + Type_1 + " / " + Type_2)
+                    print ("Player: " +  yourpokemon + " : " + Type_1 + " / " + Type_2)
+                    print("Rival: " + opponentpokemon + " : " + rivalType + " / " + rivalType_2)
                     state = 2
-                    pygame.mixer.music.play(loops=10)
+                    #pygame.mixer.music.play(loops=10)
 
             # Move Selection
             elif state == 2:
@@ -233,24 +235,21 @@ while running:
 
                     #After move selected
                     if moveused == 1:
-                        print("Moveused?")
+                        print("Move used by player")
                         if playermove != 2:
                             AttackType = Movetype(playermove, Type_1)
-                            print(rivalType_1 + " / " + rivalType_2)
                             effectiveness = Typedex(AttackType,rivalType_1, rivalType_2)
-                            print(effectiveness)
+                            print("Player:" + yourpokemon + " : " + str(AttackType) + ' : ' + str(opponentHealth) + " : " + str(effectiveness))
                             opponentHealth = opponentHealth - damage * opponentDefence * effectiveness
                         else :
                             Attacktype = "NA"
-                            print('Lower Defence')
+                            print('Lower rivals Defence')
                         move = (Dex)[yourpokemon][playermove]
-                        print("Player:" + move + " : " + str(AttackType) + ' : ' + str(opponentHealth) + " : " + str(effectiveness) )
                         attackmsg = (yourpokemon + " used " + move)
                         moveused = 0
                         battlestate = 2
                         ui_img = pygame.image.load("Textbox.png").convert_alpha()
                         display_until = current_time + 1500
-                        print("skip")
             # Quit once win/lose
             if state >= 3:
                 if event.key == pygame.K_SPACE:
@@ -259,31 +258,27 @@ while running:
         # Ai Attack
         if battlestate == 2 and current_time > display_until:
             Ai_move = (random.randint(0, 2))
-            print(Ai_move)
             damage = Attack()
 
-            if Ai_move == 0 or 1:
-                moveused = 1
-                print(Type_1)
+            if Ai_move >= 1:
+                print("AI move used")
+                if Ai_move == 2:
+                    AttackType = "NA"
+                    damage = 0
+                    Defence = Defence + 0.4
+                    moveused = 1
+                    print('Lower Players Defence')
+                else:
+                    AttackType = Movetype(Ai_move, rivalType_1)
+                    effectiveness = Typedex(AttackType,Type_1, Type_2)
+                    yourHealth = yourHealth - damage * Defence * effectiveness
+                move2 = (Dex)[opponentpokemon][Ai_move]
+                print(opponentpokemon + ":" + move2 + " : " + str(AttackType) + ' : ' + str(yourHealth) + " : " + str(effectiveness))
+                attackmsg = (opponentpokemon + " used " + move2)
+                display_until = current_time + 1500
+                battlestate = 3
+                moveused = 0
 
-            if Ai_move == 2:
-                AttackType = "NA"
-                damage = 0
-                Defence = Defence + 0.4
-                moveused = 1
-
-            if moveused == 1:
-                    print("aimoveused")
-                    if Ai_move != 2:
-                        AttackType = Movetype(Ai_move, rivalType_1)
-                        effectiveness = Typedex(AttackType,Type_1, Type_2)
-                        yourHealth = yourHealth - damage * Defence * effectiveness
-                    move2 = (Dex)[opponentpokemon][Ai_move]
-                    print(move2 + " : " + str(AttackType) + ' : ' +  str(yourHealth) +  " : " + str(effectiveness))
-                    attackmsg = (opponentpokemon + " used " + move2)
-                    display_until = current_time + 1500
-                    battlestate = 3
-                    moveused = 0
         #Disable Textbox
         if battlestate == 3 and current_time > display_until:
             battlestate = 1
@@ -333,7 +328,7 @@ while running:
             text1 = font.render("", True, black, )
             text2 = font.render("", True, black, )
             resized_background = pygame.image.load("Winner.png").convert()
-            print("Loaded")
+            print("Loaded Opponent")
 
         elif yourHealth <= 0:
             state = 4
@@ -345,7 +340,7 @@ while running:
             text1 = font.render("", True, black, )
             text2 = font.render("", True, black, )
             resized_background = pygame.image.load("Loser.png").convert()
-            print("Loaded")
+            print("Loaded Player")
 
     # Textbox Updater
     if state  == 2:
