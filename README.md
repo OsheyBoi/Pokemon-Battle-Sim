@@ -1,10 +1,11 @@
-![Alt text](https://github.com/OsheyBoi/Pokemon-Battle-Sim/blob/main/Name.png)
+![Alt text](https://github.com/OsheyBoi/Pokemon-Battle-Sim/blob/main/Title_Logo.png)
 
 By Oshey
 
 -------------------------------
 
 Last Full Release - V3.1
+
 Dev Version - V4
 
 -------------------------------
@@ -19,7 +20,7 @@ Reworking parts of the game like:
 - New Logo
 - Better/Upgraded Battle System
 - File System so images are sorted and in a directory
-- 
+
 
 * Subject to change
 Release date can change at any point
