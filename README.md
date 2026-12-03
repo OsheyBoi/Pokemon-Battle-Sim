@@ -5,17 +5,26 @@ By Oshey
 -------------------------------
 
 Last Full Release - V3.1
-
 Dev Version - V4
 
+-------------------------------
+V4.0 Commuinity Addon Update (Release Date: March 2027)
+-------------------------------
+Changelog:
+Reworking parts of the game like: 
+ - Type effective System 
+ - Console log
 
--------------------------------
-V4.0 will start development soon as I'm currently not working on this much
--------------------------------
+- The Ability to easily add your own Pokemon to the game
+- New Logo
+- Better/Upgraded Battle System
+- File System so images are sorted and in a directory
+- 
+
 * Subject to change
 Release date can change at any point
 ___________________________________________________
-A simple pokemon battle simulator base on Python
+A Currently simple Pokemon battling simulator base on Python
 
 Background and Treeko from Infinite Fusion
 Oshawott, Litten, Pikachu and Eevee form Offical Games
